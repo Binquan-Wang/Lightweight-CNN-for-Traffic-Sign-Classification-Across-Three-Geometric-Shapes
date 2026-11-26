@@ -102,15 +102,11 @@ The Data Exploration notebook can also download the original GTSRB dataset using
 
 ### Expected Running Time
 
-The original five-epoch CNN training experiment recorded approximately 4.71 seconds of training time on the development machine, excluding validation and initial data preparation.
-
-Running all notebooks, including the repeated scalability experiments, takes longer. Actual execution time depends on the hardware and whether the dataset has already been downloaded.
+The latest five-epoch CNN training experiment took approximately 3.09 seconds on the development machine, excluding the initial data preparation and validation time. Running all notebooks, including the repeated scalability experiments, takes longer. Actual execution time depends on the hardware and whether the dataset has already been downloaded.
 
 ## 5. How to Run the Project
 
-Open the project in VS Code and select a Python environment containing the required packages.
-
-Set the notebook working directory to `report/`.
+Open the project in VS Code and select a Python environment containing the required packages. Set the notebook working directory to `report/`.
 
 Run the files in the following order:
 
@@ -141,17 +137,13 @@ The independent test results were:
 | Macro Recall | 93.43% |
 | Macro F1-score | 92.33% |
 
-The CNN performed well overall, although classification performance varied between the three traffic sign categories.
+The CNN performed well overall, although classification performance varied between the three traffic sign categories The majority-class baseline achieved 57.50% accuracy and 24.34% Macro F1-score, compared with 95.08% accuracy and 92.33% Macro F1-score for the CNN. Bootstrap analysis using 2,000 resamples gave a 95% confidence interval of 93.83%–96.33% for accuracy and 90.42%–94.26% for Macro F1-score.
+
 
 ## 7. Scalability Analysis
 
-The project compared different training dataset sizes and batch sizes.
+The project compared different training dataset sizes and batch sizes. The experiments showed that the training time per epoch generally increased with dataset size. Larger batch sizes reduced training time in the measured experiments. If the training dataset increased by 1,000 times, it would contain approximately 2.04 million images. The scalability analysis discusses data storage, computational requirements, GPU acceleration and more efficient data loading. A linear regression fitted to the measured dataset sizes achieved an R² of 0.9990. For a dataset containing 2.04 million training images, the estimated training time was 33.41 minutes for five epochs on the same device. Estimated image storage was 6.27 GB using uint8 or 25.07 GB using float32. These estimates are theoretical extrapolations and may not reflect actual performance at this scale.
 
-The experiments showed that the training time per epoch generally increased with dataset size. Larger batch sizes reduced training time in the measured experiments.
-
-If the training dataset increased by 1,000 times, it would contain approximately 2.04 million images.
-
-The scalability analysis discusses data storage, computational requirements, GPU acceleration and more efficient data loading.
 
 ## 8. Project Structure
 
