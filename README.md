@@ -2,71 +2,137 @@
 
 ## 1. Project Overview
 
-This project uses a lightweight convolutional neural network (CNN) to classify traffic signs of three different shapes. This project also investigated how the size of the dataset and the batch size affect the training time and model performance. The aim is to understand how the model handles datasets that are 1,000 times larger.
+This project investigates traffic sign classification using a lightweight Convolutional Neural Network (CNN).
 
-## 2. Dataset
+The aim is to evaluate the model's classification performance and examine how dataset size and batch size affect computational efficiency. The project also considers how the approach could be scaled to handle 1,000 times more data.
+
+## 2. Project Group and Contributions
+
+**Project Type:** Individual project
+
+**Student:** Binquan Wang
+
+**Equity:** 100% (solo project)
+
+This assessment was completed individually with the tutor's permission.
+
+I was responsible for the project design, dataset preparation, exploratory data analysis, CNN implementation, model evaluation, scalability experiments and project documentation.
+
+The notebooks and GitHub repository provide evidence of the work completed.
+
+## 3. Dataset
 
 The project uses the German Traffic Sign Recognition Benchmark (GTSRB).
 
-Three traffic sign categories were selected:
+Three categories were selected:
 
-- Priority Road (Class 12) – Diamond
-- No Entry (Class 17) – Circle
-- Children Crossing (Class 28) – Triangle
+| Class ID | Traffic Sign | Shape |
+|---|---|---|
+| 12 | Priority Road | Diamond |
+| 17 | No Entry | Circle |
+| 28 | Children Crossing | Triangle |
 
 The dataset was divided into:
 
-| Dataset | Number of Images |
+| Dataset | Images |
 |---|---:|
 | Training | 2,040 |
 | Validation | 480 |
-| Testing | 1,200 |
+| Test | 1,200 |
 
-Images were resized to 32 × 32 pixels before training.
+All images were resized to 32 × 32 pixels before training.
 
-## 3. Tools and Libraries
+## 4. Preparation and Environment
+### Development Environment
 
-The project was developed using Python and Jupyter Notebook in Visual Studio Code.
+The project was developed in Visual Studio Code using Jupyter Notebook on macOS.
 
-Main libraries:
+The following software and hardware environment was used:
 
-- PyTorch
-- torchvision
+| Component | Version / Configuration |
+|---|---|
+| Python | 3.12.7 |
+| PyTorch | 2.5.0 |
+| torchvision | 0.29.2 |
+| Operating System | macOS 15.7.7 |
+| Computing Device | Apple MPS (GPU acceleration) |
+
+Apple MPS was used to accelerate CNN training. The dataset was stored in `report/data/gtsrb/`, and all experiments were run locally on my Mac.
+### Software
+
+The project was developed using Python and Jupyter Notebook in Visual Studio Code on macOS.
+
+The development environment used Python 3.12.7.
+
+Main Python libraries:
+
+- PyTorch and torchvision
 - NumPy
 - pandas
 - Matplotlib
 - scikit-learn
 - Pillow
 
-## 4. How to Run the Project
+Install the required libraries using:
 
-First, install the required Python libraries:
+```bash
+python -m pip install torch torchvision numpy pandas matplotlib scikit-learn pillow jupyter
+```
 
-`pip install torch torchvision numpy pandas matplotlib scikit-learn pillow`
+### Hardware
 
-Open the project in VS Code and select a Python environment with these libraries installed.
+The notebooks automatically select an available computing device: CUDA, Apple MPS or CPU.
 
-Run the notebooks in the following order:
+The exact device and library versions should be checked from the notebook outputs when reproducing the experiments.
+
+### Dataset Preparation
+
+The dataset is stored in:
+
+`report/data/gtsrb/`
+
+Large dataset files are managed using Git LFS. After cloning the repository, run:
+
+```bash
+git lfs install
+git lfs pull
+```
+
+The Data Exploration notebook can also download the original GTSRB dataset using torchvision when required.
+
+### Expected Running Time
+
+The original five-epoch CNN training experiment recorded approximately 4.71 seconds of training time on the development machine, excluding validation and initial data preparation.
+
+Running all notebooks, including the repeated scalability experiments, takes longer. Actual execution time depends on the hardware and whether the dataset has already been downloaded.
+
+## 5. How to Run the Project
+
+Open the project in VS Code and select a Python environment containing the required packages.
+
+Set the notebook working directory to `report/`.
+
+Run the files in the following order:
 
 | File | Description |
 |---|---|
-| 1. introduction.md | Introduction and research question |
-| 2.Data_Exploration.ipynb | Data exploration and preprocessing |
-| 3.CNN_Model.ipynb | CNN model training |
-| 4.Model_Evaluation.ipynb | Model evaluation |
-| 5.Scalability_Analysis.ipynb | Scalability experiments |
+| 1.introduction.md | Project background and research question |
+| 2.Data_Exploration.ipynb | Data preparation and EDA |
+| 3.CNN_Model.ipynb | CNN architecture and training |
+| 4.Model_Evaluation.ipynb | Test evaluation and error analysis |
+| 5.Scalability_Analysis.ipynb | Dataset size and batch size experiments |
 | 6.conclusion.ipynb | Discussion and conclusion |
-| reference.md | References |
+| 7.reference.md | References |
 
-Start with the Data Exploration notebook to download the GTSRB dataset and create the training and validation split. The later notebooks use the saved data and model files.
+Section 2 creates the training and validation split. Section 3 uses this split and saves the trained CNN. Section 4 loads the saved model for evaluation.
 
-The notebooks are designed to run with the working directory set to `report/`.
+For this reason, the notebooks should be run in the stated order.
 
-## 5. Model Results
+## 6. Model Results
 
 The CNN was trained for five epochs.
 
-The final test results were:
+The independent test results were:
 
 | Metric | Result |
 |---|---:|
@@ -75,28 +141,25 @@ The final test results were:
 | Macro Recall | 93.43% |
 | Macro F1-score | 92.33% |
 
-The model performed well overall, although some traffic signs were more difficult to classify than others.
+The CNN performed well overall, although classification performance varied between the three traffic sign categories.
 
-## 6. Scalability Analysis
+## 7. Scalability Analysis
 
 The project compared different training dataset sizes and batch sizes.
 
-Training time increased with dataset size. Larger batch sizes reduced training time in the experiments.
+The experiments showed that the training time per epoch generally increased with dataset size. Larger batch sizes reduced training time in the measured experiments.
 
-If the training dataset increased by 1,000 times, it would contain 2,040,000 images. GPU acceleration, mini-batch training and more efficient data loading could help process larger datasets.
+If the training dataset increased by 1,000 times, it would contain approximately 2.04 million images.
 
-## 7. Project Structure
+The scalability analysis discusses data storage, computational requirements, GPU acceleration and more efficient data loading.
 
-The `report/` folder contains the notebooks and written report sections.
+## 8. Project Structure
 
-- `data/` – Downloaded dataset
-- `figures/` – Generated figures
-- `outputs/` – Saved model and experiment results
-
-## 8. Author
-
-Binquan Wang
+- `report/data/`: GTSRB dataset
+- `report/figures/`: Generated figures
+- `report/outputs/`: Model outputs and experiment results
+- `report/*.ipynb`: Data analysis and machine learning experiments
 
 ## 9. References
 
-The dataset and technical references are listed in `report/reference.md`.
+The references used in this project are listed in `report/7.reference.md`.
