@@ -59,11 +59,6 @@ The following software and hardware environment was used:
 
 Apple MPS was used to accelerate CNN training. The dataset was stored in `report/data/gtsrb/`, and all experiments were run locally on my Mac.
 ### Software
-
-The project was developed using Python and Jupyter Notebook in Visual Studio Code on macOS.
-
-The development environment used Python 3.12.7.
-
 Main Python libraries:
 
 - PyTorch and torchvision
