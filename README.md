@@ -113,7 +113,6 @@ Run the files in the following order:
 | 4.Model_Evaluation.ipynb | Test evaluation and error analysis |
 | 5.Scalability_Analysis.ipynb | Dataset size and batch size experiments |
 | 6.conclusion.ipynb | Discussion and conclusion |
-| 7.reference.md | References |
 
 Section 2 creates the training and validation split. Section 3 uses this split and saves the trained CNN. Section 4 loads the saved model for evaluation.
 
@@ -149,4 +148,4 @@ The project compared different training dataset sizes and batch sizes. The exper
 
 ## 9. References
 
-The references used in this project are listed in `report/7.reference.md`.
+All references used in this project are included in the final submitted PDF report.
